@@ -779,6 +779,7 @@ form.contact-form { display: grid; gap: var(--space-5); max-width: 34rem; margin
   gap: var(--space-3);
   z-index: 2;
 }
+.image-preview-nav[hidden] { display: none; }
 .image-preview-nav button {
   width: 2rem;
   height: 2rem;
