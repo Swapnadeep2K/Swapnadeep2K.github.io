@@ -400,8 +400,13 @@ a.inline-link:hover { text-decoration-color: var(--color-accent); }
   display: flex;
   justify-content: center;
 }
+.hero-media picture {
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+}
 @media (min-width: 860px) {
   .hero-media { order: 0; justify-content: flex-end; }
+  .hero-media picture { width: min(100%, 22rem); aspect-ratio: auto; }
 }
 .hero-photo {
   width: 100%;

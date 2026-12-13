@@ -242,7 +242,9 @@
       currentImageIndex = imageIndex;
       var image = currentImages[imageIndex];
       var focused = document.activeElement;
-      previewImg.src = image.currentSrc || image.src;
+      var selectedSrc = image.currentSrc || image.src;
+      previewImg.src = /\.webp(?:[?#]|$)/i.test(selectedSrc) && image.dataset.previewSrc
+        ? image.dataset.previewSrc : selectedSrc;
       previewImg.alt = image.alt;
       counterCurr.textContent = String(imageIndex + 1);
       counterTotal.textContent = String(currentImages.length);
