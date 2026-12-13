@@ -224,6 +224,7 @@
     var preview = document.querySelector("[data-image-preview]");
     var closeBtn = document.querySelector("[data-image-preview-close]");
     var previewImg = document.querySelector(".image-preview-img");
+    var previewNav = document.querySelector("[data-image-preview-nav]");
     var prevBtn = document.querySelector("[data-image-prev]");
     var nextBtn = document.querySelector("[data-image-next]");
     var counterCurr = document.querySelector("[data-image-current]");
@@ -245,6 +246,7 @@
       previewImg.alt = image.alt;
       counterCurr.textContent = String(imageIndex + 1);
       counterTotal.textContent = String(currentImages.length);
+      if (previewNav) previewNav.hidden = currentImages.length < 2;
       prevBtn.disabled = imageIndex === 0;
       nextBtn.disabled = imageIndex === currentImages.length - 1;
       if (preview.open && ((focused === prevBtn && prevBtn.disabled) ||
