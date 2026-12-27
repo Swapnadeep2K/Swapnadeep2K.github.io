@@ -2,16 +2,27 @@ $ErrorActionPreference = 'Stop'
 
 $siteUrl = 'https://swapnadeep2k.github.io'
 $root = Resolve-Path (Join-Path $PSScriptRoot '../..')
-$pages = @(
+$staticPages = @(
   @{ Path = 'index.html'; Url = '/' }
   @{ Path = 'projects.html'; Url = '/projects.html' }
   @{ Path = 'about.html'; Url = '/about.html' }
   @{ Path = 'experience.html'; Url = '/experience.html' }
   @{ Path = 'writing.html'; Url = '/writing.html' }
-  @{ Path = 'writing/adobe-tags-mcp-accelerator.html'; Url = '/writing/adobe-tags-mcp-accelerator.html' }
   @{ Path = 'now.html'; Url = '/now.html' }
   @{ Path = 'contact.html'; Url = '/contact.html' }
 )
+
+# Every committed article in writing/ is listed after writing.html, unless it opts out with a robots noindex tag.
+$writingPages = @(git -C $root.Path ls-tree -r --name-only HEAD -- writing | Where-Object { $_ -match '^writing/[^/]+\.html$' } | Sort-Object | Where-Object {
+  $file = Join-Path $root.Path $_
+  (Test-Path -LiteralPath $file) -and
+    ((Get-Content -Raw -LiteralPath $file) -notmatch '<meta\s+name="robots"\s+content="[^"]*noindex')
+} | ForEach-Object { @{ Path = $_; Url = "/$_" } })
+
+$pages = foreach ($page in $staticPages) {
+  $page
+  if ($page.Path -eq 'writing.html') { $writingPages }
+}
 
 $entries = foreach ($page in $pages) {
   $relativePath = $page.Path.Replace('/', [IO.Path]::DirectorySeparatorChar)

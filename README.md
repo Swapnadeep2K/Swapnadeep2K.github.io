@@ -135,7 +135,7 @@ Accessibility considerations include:
 
 ### Sitemap automation
 
-The `.github/workflows/update-sitemap.yml` workflow runs `.github/scripts/generate-sitemap.ps1` on pushes to `master` to keep the `lastmod` dates in `sitemap.xml` current. It does not deploy the site; use **Deploy from a branch** for that.
+The `.github/workflows/update-sitemap.yml` workflow runs `.github/scripts/generate-sitemap.ps1` on pushes to `master` to keep the `lastmod` dates in `sitemap.xml` current. Top-level pages are listed in the script; every committed article in `writing/` is added automatically, unless it has a `<meta name="robots" content="noindex">` tag. It does not deploy the site; use **Deploy from a branch** for that.
 
 Because internal links and assets use relative paths, the site can run from either a user site such as `username.github.io` or a project path such as `username.github.io/repository-name`.
 
@@ -145,7 +145,7 @@ Because internal links and assets use relative paths, the site can run from eith
 - Confirm project images and their alternative text.
 - Verify that the favicon and profile image resolve correctly.
 - Confirm canonical URLs in every page.
-- Update `sitemap.xml` when adding or removing pages.
+- Update the page list in `.github/scripts/generate-sitemap.ps1` when adding or removing top-level pages; articles in `writing/` are picked up automatically.
 - Test both themes and the mobile menu.
 - Check the résumé download and all external links.
 

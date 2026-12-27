@@ -18,7 +18,7 @@ Most content is authored directly in its HTML page. `projects.html` contains the
 
 - Keep internal page and asset URLs relative so the site works both at a user-site root and under a project path. Each page's canonical URL and page metadata should still match its deployed URL.
 - Project articles and links use descriptive, kebab-case IDs independent of display order.
-- When adding or removing a page, update `sitemap.xml` and the explicit page list in `.github/scripts/generate-sitemap.ps1`; update the shared navigation if the page belongs there.
+- When adding or removing a top-level page, update `sitemap.xml` and the page list in `.github/scripts/generate-sitemap.ps1`; update the shared navigation if the page belongs there. Committed articles in `writing/` are added to the sitemap automatically (a `robots` `noindex` meta tag opts one out).
 - Theme colors and other shared visual values belong in CSS custom properties in `css/styles.css`; dark mode overrides the same tokens under `[data-theme="dark"]`. Preserve reduced-motion and visible-focus behavior.
 - Keep JavaScript behaviors attached to their existing `data-*` hooks and guarded for pages where the corresponding elements are absent. Theme preference is stored under the `site-theme` local-storage key.
 - Use semantic HTML and accessible names/alternatives for meaningful controls and images. Project imagery below the initial viewport uses `loading="lazy"` and descriptive `alt` text.
