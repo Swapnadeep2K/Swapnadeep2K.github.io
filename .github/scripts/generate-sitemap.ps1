@@ -8,6 +8,7 @@ $pages = @(
   @{ Path = 'about.html'; Url = '/about.html' }
   @{ Path = 'experience.html'; Url = '/experience.html' }
   @{ Path = 'writing.html'; Url = '/writing.html' }
+  @{ Path = 'writing/adobe-tags-mcp-accelerator.html'; Url = '/writing/adobe-tags-mcp-accelerator.html' }
   @{ Path = 'now.html'; Url = '/now.html' }
   @{ Path = 'contact.html'; Url = '/contact.html' }
 )
