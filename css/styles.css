@@ -633,18 +633,81 @@ a.inline-link:hover { text-decoration-color: var(--color-accent); }
 .writing-list { border-top: var(--border); }
 .writing-item {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-4);
+  flex-direction: column;
+  gap: var(--space-3);
   padding-block: var(--space-5);
   border-bottom: var(--border);
   text-decoration: none;
   color: inherit;
 }
-.writing-item h3 { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-body-lg); transition: color var(--dur-fast) var(--ease); }
-.writing-item:hover h3 { color: var(--color-accent); }
+@media (min-width: 700px) {
+  .writing-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-6);
+  }
+}
+.writing-item :is(h2, h3) { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-body-lg); line-height: var(--lh-heading); letter-spacing: 0; transition: color var(--dur-fast) var(--ease); }
+.writing-item:hover :is(h2, h3) { color: var(--color-accent); }
+.writing-item .stack-list { margin-top: var(--space-3); }
 .writing-meta { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--color-muted); white-space: nowrap; }
 .writing-excerpt { color: var(--color-muted); font-size: var(--fs-small); margin-top: var(--space-1); max-width: 46ch; }
+
+/* ---------- Article ---------- */
+.post-header {
+  padding-block: var(--space-8) var(--space-6);
+}
+.post-breadcrumb { margin-bottom: var(--space-6); }
+.post-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.post-breadcrumb li { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.post-breadcrumb li + li::before { content: "/"; content: "/" / ""; }
+.post-breadcrumb a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.post-breadcrumb a:hover { color: var(--color-accent); }
+.post-breadcrumb [aria-current="page"] { color: var(--color-ink-soft); }
+.post-meta { margin-bottom: var(--space-3); }
+.post-header h1 { max-width: 22ch; }
+.post-header .lede { margin-top: var(--space-5); margin-bottom: 0; }
+.post-body { padding-bottom: var(--space-8); }
+.post-body > * { max-width: var(--measure); }
+.post-body > * + * { margin-top: var(--space-4); }
+.post-body > h2 { margin-top: var(--space-7); }
+.post-body > figure,
+.post-body > .post-table-wrap { max-width: 48rem; margin-block: var(--space-6); }
+.post-body > figure + h2 { margin-top: var(--space-6); }
+.post-body > ul.post-list { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: disc; color: var(--color-ink-soft); }
+.post-takeaway {
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+.post-body > .post-takeaway { margin-block: var(--space-6); }
+.post-note { color: var(--color-muted); font-size: var(--fs-small); }
+.post-figure > a { display: block; }
+.post-figure .image-preview-trigger { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.post-figure .image-preview-trigger :is(picture, img) { display: block; }
+.post-figure img { width: 100%; height: auto; border: var(--border); }
+.post-product { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.post-product img { flex: none; width: 24px; height: 24px; border: 0; }
+.post-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: var(--border); background: #17181C; }
+.post-figure figcaption,
+.post-table caption {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--color-muted);
+}
+.post-table-wrap { overflow-x: auto; }
+.post-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.post-table caption { caption-side: bottom; text-align: left; }
+.post-table th,
+.post-table td { padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: var(--border); text-align: left; vertical-align: top; }
+.post-table thead th { font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 400; color: var(--color-muted); }
+.post-table tbody th { font-weight: 500; }
+.post-table td { color: var(--color-ink-soft); white-space: nowrap; }
+.post-table :is(th, td):last-child { padding-right: 0; }
 
 /* ---------- Contact CTA ---------- */
 .cta {

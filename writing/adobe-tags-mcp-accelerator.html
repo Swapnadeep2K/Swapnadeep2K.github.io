@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An API gives an agent hands. MCP gives it tools. Plugins give it experience. — Swapnadeep Sarkar</title>
+<meta name="description" content="How I built an MCP server that lets AI work safely inside Adobe Tags.">
+<link rel="canonical" href="https://swapnadeep2k.github.io/writing/adobe-tags-mcp-accelerator.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../css/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An API gives an agent hands. MCP gives it tools. Plugins give it experience.">
+<meta property="og:description" content="How I built an MCP server that lets AI work safely inside Adobe Tags.">
+<meta property="og:url" content="https://swapnadeep2k.github.io/writing/adobe-tags-mcp-accelerator.html">
+<meta property="og:image" content="https://swapnadeep2k.github.io/assets/og-image.png">
+<meta property="article:published_time" content="2026-12">
+<meta property="article:author" content="Swapnadeep Sarkar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An API gives an agent hands. MCP gives it tools. Plugins give it experience.">
+<meta name="twitter:description" content="How I built an MCP server that lets AI work safely inside Adobe Tags.">
+<meta name="twitter:image" content="https://swapnadeep2k.github.io/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "An API gives an agent hands. MCP gives it tools. Plugins give it experience.",
+  "description": "How I built the Adobe Tags MCP Accelerator, and why letting an AI near a live Adobe Tags property needed more than an API key.",
+  "url": "https://swapnadeep2k.github.io/writing/adobe-tags-mcp-accelerator.html",
+  "mainEntityOfPage": "https://swapnadeep2k.github.io/writing/adobe-tags-mcp-accelerator.html",
+  "datePublished": "2026-12",
+  "image": "https://swapnadeep2k.github.io/assets/og-image.png",
+  "author": { "@type": "Person", "name": "Swapnadeep Sarkar", "url": "https://swapnadeep2k.github.io/" },
+  "isPartOf": { "@type": "Blog", "name": "Writing — Swapnadeep Sarkar", "url": "https://swapnadeep2k.github.io/writing.html" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://swapnadeep2k.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://swapnadeep2k.github.io/writing.html" },
+    { "@type": "ListItem", "position": 3, "name": "Adobe Tags MCP Accelerator", "item": "https://swapnadeep2k.github.io/writing/adobe-tags-mcp-accelerator.html" }
+  ]
+}
+</script>
+<script src="../js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-mark" href="../index.html">Swapnadeep Sarkar<span>.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../experience.html">Experience</a>
+      <a href="../writing.html" aria-current="page">Writing</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19v2.4M4.5 12H2M22 12h-2.5M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+      <button class="nav-toggle" data-nav-toggle type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="Mobile">
+  <ul>
+    <li><a href="../projects.html">Work</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../experience.html">Experience</a></li>
+    <li><a href="../writing.html">Writing</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+  <article class="post">
+    <header class="wrap post-header">
+      <nav class="label post-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../writing.html">Writing</a></li>
+          <li><span aria-current="page">Adobe Tags MCP Accelerator</span></li>
+        </ol>
+      </nav>
+      <p class="label post-meta"><time datetime="2026-12">Dec 2026</time> · 3 min read</p>
+      <p class="label post-product"><img src="../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-logo-48.png" srcset="../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-logo-48.png 1x, ../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-logo-96.png 2x" width="24" height="24" alt="Adobe Tags MCP Accelerator logo: a red tag with white sparkles"><span>Adobe Tags MCP Accelerator</span></p>
+      <h1>An API gives an agent hands. MCP gives it tools. Plugins give it experience.</h1>
+      <p class="lede">How I built the Adobe Tags MCP Accelerator, and why letting an AI near a live Adobe Tags property needed more than an API key.</p>
+    </header>
+
+    <div class="wrap post-body">
+
+      <figure class="post-figure">
+        <a href="../assets/writing/adobe-tags-mcp-accelerator/component-map.png?v=5">
+          <picture>
+            <source type="image/webp" srcset="../assets/writing/adobe-tags-mcp-accelerator/component-map-800.webp?v=5 800w, ../assets/writing/adobe-tags-mcp-accelerator/component-map-1600.webp?v=5 1600w" sizes="(min-width: 880px) 768px, (min-width: 768px) calc(100vw - 112px), calc(100vw - 48px)">
+            <img data-preview-src="../assets/writing/adobe-tags-mcp-accelerator/component-map-1600.webp?v=5" src="../assets/writing/adobe-tags-mcp-accelerator/component-map.png?v=5" width="1600" height="1064" alt="Workflow plugins guide the AI client, and the MCP server checks requests before calling the Adobe Tags API.">
+          </picture>
+        </a>
+        <figcaption>Architecture: how the AI client, workflow plugins, MCP server, and Adobe Tags fit together. Select the diagram to enlarge it.</figcaption>
+      </figure>
+
+      <h2>The problem</h2>
+      <p>I open a rule in Adobe Tags, then switch screens to see what it depends on.</p>
+      <p>I know what to check; getting to it is what takes time. I wanted an agent that could do the clicking without skipping the thinking.</p>
+      <p>What if you could just ask?</p>
+
+      <h2>Why not just call the API?</h2>
+      <p>Adobe Tags already has the Reactor API. But an endpoint can run a request without telling the agent which operation to use.</p>
+      <p>It doesn’t tell the agent what to check first, either, or whether a change is safe to make.</p>
+      <p>The API lets the agent act. MCP helps it find the right operation and check how to use it, while skills carry the judgment I’d bring to the task: what to verify and when to stop.</p>
+      <p>That starts with making the operations easy to find.</p>
+
+      <h2>The server, in plain terms</h2>
+      <p>I put 148 Reactor API operations behind 8 tools.</p>
+      <p>The agent connects, searches the catalog for the operation it needs, and checks what inputs it takes. Then it reads the result or previews a proposed write.</p>
+      <p>Finding an operation is one thing. Knowing when to use it is another.</p>
+
+      <figure class="post-figure">
+        <a href="../assets/writing/adobe-tags-mcp-accelerator/read-write-sequence.png?v=5">
+          <picture>
+            <source type="image/webp" srcset="../assets/writing/adobe-tags-mcp-accelerator/read-write-sequence-800.webp?v=5 800w, ../assets/writing/adobe-tags-mcp-accelerator/read-write-sequence-1600.webp?v=5 1600w" sizes="(min-width: 880px) 768px, (min-width: 768px) calc(100vw - 112px), calc(100vw - 48px)">
+            <img data-preview-src="../assets/writing/adobe-tags-mcp-accelerator/read-write-sequence-1600.webp?v=5" src="../assets/writing/adobe-tags-mcp-accelerator/read-write-sequence.png?v=5" width="1600" height="1480" loading="lazy" decoding="async" alt="Reads return a result directly. Writes require a preview, practitioner approval, and server checks before execution.">
+          </picture>
+        </a>
+        <figcaption>Request flow: the read and write paths diverge at preview and human approval. Select the diagram to enlarge it.</figcaption>
+      </figure>
+
+      <h2>Why plugins, and why six</h2>
+      <p>I wrote down the steps I follow in Tags as skills. Each one says when to use it, what to verify, and what evidence to collect before calling the work done.</p>
+      <p>There are 42 skills across six optional plugins: Core 16, Analytics 7, Target 7, Journey 6, Platform 4, Integrations 2.</p>
+      <p>Core is the largest because setup, data layers, consent, identity, publishing, and migrations come up across all kinds of Tags work. Integrations covers narrower tasks.</p>
+      <p>A skill can tell the agent what to check. It can’t be the only thing standing between a suggestion and a live change.</p>
+
+      <figure class="post-figure">
+        <picture>
+          <source type="image/webp" srcset="../assets/writing/adobe-tags-mcp-accelerator/plugin-skill-counts-800.webp?v=5 800w, ../assets/writing/adobe-tags-mcp-accelerator/plugin-skill-counts-1600.webp?v=5 1600w" sizes="(min-width: 880px) 768px, (min-width: 768px) calc(100vw - 112px), calc(100vw - 48px)">
+          <img data-preview-src="../assets/writing/adobe-tags-mcp-accelerator/plugin-skill-counts-1600.webp?v=5" src="../assets/writing/adobe-tags-mcp-accelerator/plugin-skill-counts.png?v=5" width="1600" height="986" loading="lazy" decoding="async" alt="Skill counts by plugin: Core 16, Analytics 7, Target 7, Journey 6, Platform 4, and Integrations 2.">
+        </picture>
+        <figcaption>Plugins: Core covers the foundations; the other plugins add specialist workflows.</figcaption>
+      </figure>
+
+      <h2>The part nobody warns you about: making it safe</h2>
+      <p>Anyone who can reach an open MCP server can send it a request. An AI can make up details and still sound sure. I built the safeguards into the server so a confident answer wouldn’t be enough to change a property.</p>
+      <ul class="post-list">
+        <li>Read-only mode blocks every write.</li>
+        <li>Production or destructive changes require both the server owner and the user to allow them.</li>
+        <li>I check each call against the operation catalog and validate it before sending it.</li>
+        <li>Every write needs a preview and human confirmation.</li>
+        <li>The encrypted connection key expires after 8 hours. The agent has to reconnect through the connect tool.</li>
+      </ul>
+      <p class="post-takeaway">Automate everything up to the last reversible step, and keep the irreversible one a human decision.</p>
+
+      <figure class="post-figure">
+        <picture>
+          <source type="image/webp" srcset="../assets/writing/adobe-tags-mcp-accelerator/write-guardrails-800.webp?v=5 800w, ../assets/writing/adobe-tags-mcp-accelerator/write-guardrails-1600.webp?v=5 1600w" sizes="(min-width: 880px) 768px, (min-width: 768px) calc(100vw - 112px), calc(100vw - 48px)">
+          <img data-preview-src="../assets/writing/adobe-tags-mcp-accelerator/write-guardrails-1600.webp?v=5" src="../assets/writing/adobe-tags-mcp-accelerator/write-guardrails.png?v=5" width="1600" height="1004" loading="lazy" decoding="async" alt="Five safeguards: expiry, request validation, read-only mode, high-risk authorization, and preview and confirmation.">
+        </picture>
+        <figcaption>Guardrails: write safeguards operate at the connection, request, and human approval levels.</figcaption>
+      </figure>
+
+      <h2>Working across AI clients</h2>
+      <p>I built one server for Claude, Cursor, ChatGPT, Copilot, and Coworker. Each client handles connections, approvals, and plugins differently. I kept credentials out of chat and left approval prompts on.</p>
+
+      <figure class="post-figure">
+        <picture>
+          <source type="image/webp" srcset="../assets/writing/adobe-tags-mcp-accelerator/two-client-example-800.webp?v=5 800w, ../assets/writing/adobe-tags-mcp-accelerator/two-client-example-1600.webp?v=5 1600w" sizes="(min-width: 880px) 768px, (min-width: 768px) calc(100vw - 112px), calc(100vw - 48px)">
+          <img data-preview-src="../assets/writing/adobe-tags-mcp-accelerator/two-client-example-1600.webp?v=5" src="../assets/writing/adobe-tags-mcp-accelerator/two-client-example.png?v=5" width="1600" height="824" loading="lazy" decoding="async" alt="Mockup comparing the same sandbox rule-listing prompt in Claude and Cursor.">
+        </picture>
+        <figcaption>Mockup: “List the rules in my sandbox property”, shown with two of the five clients. No live output is shown.</figcaption>
+      </figure>
+
+      <h2>The delta loop</h2>
+      <p>I do a task in Tags by hand, then give the agent the same task. I compare the steps, not just the result.</p>
+      <p>Here's a real example. Setting up Web SDK has an order. Extension first, then the data elements, then the rules that use them. Without guidance, the agent doesn't know that order. It guesses, hits an error that something is missing, and starts trial and error. Sometimes it invents a step that doesn't exist. It gets there in the end, but slowly.</p>
+      <p>So I put the order into the skill. Now the agent follows the sequence a practitioner would, and the extension, data elements and rules land in the right order the first time.</p>
+      <p>Every gap works the same way. It becomes a change to a skill, then I run the task again.</p>
+      <p>The plugin is my experience, written down so it can be repeated.</p>
+
+      <figure class="post-figure">
+        <picture>
+          <source type="image/webp" srcset="../assets/writing/adobe-tags-mcp-accelerator/delta-loop-800.webp?v=5 800w, ../assets/writing/adobe-tags-mcp-accelerator/delta-loop-1600.webp?v=5 1600w" sizes="(min-width: 880px) 768px, (min-width: 768px) calc(100vw - 112px), calc(100vw - 48px)">
+          <img data-preview-src="../assets/writing/adobe-tags-mcp-accelerator/delta-loop-1600.webp?v=5" src="../assets/writing/adobe-tags-mcp-accelerator/delta-loop.png?v=5" width="1600" height="936" loading="lazy" decoding="async" alt="The agent misses a dependency check in the manual workflow; adding it to the skill closes the gap.">
+        </picture>
+        <figcaption>Example: the practitioner checks dependencies, the agent misses that step, and the skill is updated before a rerun.</figcaption>
+      </figure>
+
+      <h2>What it changes</h2>
+      <p>A property audit that takes about 3 days by hand can take about a minute with the accelerator.</p>
+      <div class="post-table-wrap" role="region" aria-labelledby="estimates-caption" tabindex="0">
+        <table class="post-table">
+          <caption id="estimates-caption">Task times before and after</caption>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">After</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Property audit</th><td>~3 days</td><td>~1 minute</td></tr>
+            <tr><th scope="row">Marketing pixel rules</th><td>~3 hours</td><td>~15 minutes</td></tr>
+            <tr><th scope="row">Push or offer integration</th><td>~4 days</td><td>Under a day</td></tr>
+            <tr><th scope="row">Analytics migration</th><td>~3 weeks</td><td>~3 days</td></tr>
+            <tr><th scope="row">Target migration</th><td>~2 weeks</td><td>~2 days</td></tr>
+            <tr><th scope="row">Release management</th><td>~2 hours</td><td>~10 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="post-note">These are indicative planning estimates per property, not measured results. Scope and approvals vary by property. Saving time doesn’t mean changing what needs review.</p>
+
+      <p>Here is the accelerator doing a real request, from the ask to a build in Development.</p>
+
+      <figure class="post-figure post-video">
+        <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-demo-poster.webp?v=5" aria-label="Adobe Tags MCP Accelerator demo excerpt in Coworker" aria-describedby="demo-description">
+          <source src="../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-demo-excerpt.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-demo-excerpt.en.vtt" srclang="en" label="English" default>
+          <a href="../assets/writing/adobe-tags-mcp-accelerator/adobe-tags-mcp-demo-excerpt.mp4">Download the demo excerpt (MP4, 1.9 MB)</a>
+        </video>
+        <figcaption id="demo-description">Demo: a request becomes a build in Development.</figcaption>
+      </figure>
+
+      <h2>What I would tell you if you are building one</h2>
+      <p>Start read-only. Test on a sandbox property, and keep human approval on for writes.</p>
+      <p>Don’t stop at giving the agent access. Teach it how an expert thinks: what to check first, what counts as evidence, and when to stop.</p>
+      <p class="post-note">This is an internal consulting accelerator, not an official Adobe product.</p>
+
+    </div>
+  </article>
+
+  <section class="wrap cta">
+    <p class="label">Keep reading</p>
+    <h2 style="margin-block:var(--space-3) var(--space-6)">See how it fits into the wider project.</h2>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="../projects.html#adobe-tags-mcp-accelerator">See the case study</a>
+      <a class="btn" href="../writing.html">All writing</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-grid">
+    <div class="footer-links">
+      <a href="https://github.com/Swapnadeep2K">GitHub</a>
+      <a href="https://www.linkedin.com/in/swapnadeep-sarkar">LinkedIn</a>
+      <a href="mailto:swapnamama90@gmail.com">Email</a>
+    </div>
+    <p class="footer-meta">© <span data-year>2026</span> Swapnadeep Sarkar. Built by hand.</p>
+  </div>
+</footer>
+
+  <!-- Image preview modal -->
+  <dialog class="image-preview" data-image-preview aria-modal="true" aria-label="Image preview">
+    <div class="image-preview-content">
+      <button class="image-preview-close" data-image-preview-close type="button" aria-label="Close preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <img class="image-preview-img" alt="">
+      <div class="image-preview-nav" data-image-preview-nav>
+        <button data-image-prev type="button" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <span class="image-preview-counter" aria-live="polite" aria-atomic="true"><span data-image-current>1</span>/<span data-image-total>1</span></span>
+        <button data-image-next type="button" aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+</body>
+</html>

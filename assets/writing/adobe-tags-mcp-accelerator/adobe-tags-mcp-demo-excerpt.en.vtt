@@ -1,0 +1,60 @@
+WEBVTT
+
+00:00.212 --> 00:04.487
+It starts with a plain request:
+set up Web SDK across the site,
+
+00:04.487 --> 00:07.972
+for Analytics,
+Target and Journey Optimizer.
+
+00:08.222 --> 00:12.020
+Before changing anything,
+Coworker explains how it will work.
+
+00:12.060 --> 00:16.035
+You see every write to Tags first,
+one change at a time.
+
+00:16.075 --> 00:18.929
+Meanwhile, a subagent
+inspects the data schema.
+
+00:18.969 --> 00:20.683
+Its brief is read-only.
+
+00:20.723 --> 00:23.022
+When there's a real decision to make,
+
+00:23.022 --> 00:27.040
+like how to structure the payload,
+Coworker stops and asks.
+
+00:27.080 --> 00:30.941
+With those details in place,
+it starts writing to Tags.
+
+00:30.981 --> 00:33.308
+Here it's building the Page View rule.
+
+00:33.348 --> 00:37.489
+An event starts the rule,
+one action updates the Target data,
+
+00:37.489 --> 00:40.773
+and another sends it all through Web SDK.
+
+00:41.023 --> 00:43.871
+Over in Adobe Tags,
+you can inspect the rules,
+
+00:43.871 --> 00:47.924
+and the data elements that hold
+the values those rules use.
+
+00:47.964 --> 00:49.101
+In Publishing Flow,
+
+00:49.101 --> 00:53.429
+Adobe Tags shows a successful
+build for the Development library.

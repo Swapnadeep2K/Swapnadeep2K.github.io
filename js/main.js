@@ -273,21 +273,41 @@
       if (restoreFocus && opener) opener.focus();
     }
 
+    function wrapInTrigger(img, container) {
+      var picture = img.closest("picture");
+      var imageElement = picture && container.contains(picture) ? picture : img;
+      var trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "image-preview-trigger";
+      imageElement.parentNode.insertBefore(trigger, imageElement);
+      trigger.appendChild(imageElement);
+      return trigger;
+    }
+
     document.querySelectorAll(".work-item").forEach(function (item) {
       var images = Array.from(item.querySelectorAll(".work-visual img"));
       images.forEach(function (img, index) {
-        var picture = img.closest("picture");
-        var visual = img.closest(".work-visual");
-        var imageElement = picture && visual.contains(picture) ? picture : img;
-        var trigger = document.createElement("button");
-        trigger.type = "button";
-        trigger.className = "image-preview-trigger";
+        var trigger = wrapInTrigger(img, img.closest(".work-visual"));
         trigger.setAttribute("aria-label", "View larger image: " + img.alt);
-        imageElement.parentNode.insertBefore(trigger, imageElement);
-        trigger.appendChild(imageElement);
         trigger.addEventListener("click", function () {
           openPreview(images, index, trigger);
         });
+      });
+    });
+
+    // Article figures form one set; an existing full-size link stays as the no-script fallback.
+    var postImages = Array.from(document.querySelectorAll(".post-figure img"));
+    postImages.forEach(function (img, index) {
+      var figure = img.closest(".post-figure");
+      var link = img.closest("a");
+      var trigger = link && figure.contains(link) ? link : wrapInTrigger(img, figure);
+      trigger.classList.add("image-preview-trigger");
+      trigger.setAttribute("aria-label", "View larger image: " + img.alt);
+      trigger.addEventListener("click", function (event) {
+        if (trigger.tagName === "A" && (event.ctrlKey || event.metaKey || event.shiftKey ||
+            event.altKey || event.button !== 0)) return;
+        event.preventDefault();
+        openPreview(postImages, index, trigger);
       });
     });
 
