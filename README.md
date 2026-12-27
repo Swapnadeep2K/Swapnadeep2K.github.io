@@ -31,9 +31,11 @@ The site presents my work at the intersection of customer data, personalization,
 │   └── main.js                   Theme toggle, mobile navigation, and footer year
 ├── assets/
 │   ├── favicon.svg               Site icon
-│   ├── profile.png               Profile photo
+│   ├── og-image.png              Social preview image
 │   ├── resume.pdf                Downloadable résumé
-│   └── *.png                     Project case-study images
+│   ├── profile/                  Profile photo (PNG and WebP)
+│   ├── projects/<project-id>/    Case-study cover images (cover.png, cover.webp, cover-800.webp)
+│   └── writing/<article-slug>/   Article figures and media
 ├── robots.txt
 ├── sitemap.xml
 ├── .nojekyll
@@ -99,14 +101,14 @@ Use an informative alternative-text description and lazy loading for images belo
 ```html
 <div class="work-visual">
   <img
-    src="assets/projects/project-name.jpg"
+    src="assets/projects/project-id/cover.png"
     alt="Description of the interface, workflow, or result shown"
     loading="lazy"
   >
 </div>
 ```
 
-Use a consistent aspect ratio and compress images before committing them.
+Put each project's images in `assets/projects/<project-id>/`, where the folder name matches the project's `id` in `projects.html`. Use a consistent aspect ratio and compress images before committing them.
 
 ## Themes and accessibility
 
