@@ -11,6 +11,12 @@
   var activeOverlay = null;
   var previousOverflow = "";
 
+  // GitHub Pages can't redirect, so show old .html addresses as their clean URL (/about.html -> /about).
+  if (/\.html$/.test(window.location.pathname) && window.history.replaceState) {
+    var cleanPath = window.location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+    window.history.replaceState(window.history.state, "", cleanPath + window.location.search + window.location.hash);
+  }
+
   function activateOverlay(close) {
     if (activeOverlay === close) return;
     if (activeOverlay) activeOverlay(false);

@@ -167,7 +167,7 @@ Because internal links and assets use relative paths, the site can run from eith
 
 ### Clean URLs
 
-Pages are linked as `about`, `projects#project-id`, `./` (home) or `../` (home, from `writing/`), never with `.html`. GitHub Pages serves `about.html` for `/about`. Canonical URLs, Open Graph URLs, structured data and the sitemap use the same clean form. Old `.html` addresses still work, and their canonical tag points search engines to the clean URL. Don't add a trailing slash (`/about/`): GitHub Pages returns 404 for it.
+Pages are linked as `about`, `projects#project-id`, `./` (home) or `../` (home, from `writing/`), never with `.html`. GitHub Pages serves `about.html` for `/about`. Canonical URLs, Open Graph URLs, structured data and the sitemap use the same clean form. Old `.html` addresses still work: their canonical tag points search engines to the clean URL, and `src/js/main.js` switches the address bar to it without reloading, since GitHub Pages can't redirect. Don't add a trailing slash (`/about/`): GitHub Pages returns 404 for it.
 
 ## Before publishing changes
 

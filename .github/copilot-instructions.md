@@ -19,7 +19,7 @@ Most content is authored directly in its HTML page. `projects.html` contains the
 ## Repository conventions
 
 - Keep internal page and asset URLs relative so the site works both at a user-site root and under a project path. Each page's canonical URL and page metadata should still match its deployed URL.
-- Link pages by clean URL, without `.html`: `about`, `projects#project-id`, `./` or `../` for home. Canonical, Open Graph, structured-data and sitemap URLs use the same form. Never add a trailing slash (`/about/`); GitHub Pages returns 404. `npm run check:links` fails on `.html` page links.
+- Link pages by clean URL, without `.html`: `about`, `projects#project-id`, `./` or `../` for home. Canonical, Open Graph, structured-data and sitemap URLs use the same form. Never add a trailing slash (`/about/`); GitHub Pages returns 404. `npm run check:links` fails on `.html` page links. Visits to old `.html` addresses are shown as the clean URL by `history.replaceState` in `src/js/main.js`.
 - Project articles and links use descriptive, kebab-case IDs independent of display order.
 - The sitemap is generated at build time and is not committed. Every page in `src/` and committed article in `src/writing/` is listed with the date of its last commit that changed it (moves are ignored) unless it has a `robots` `noindex` meta tag; `PAGE_ORDER` in `scripts/build.mjs` sets the order. A page must be committed before it can be built. Update the shared navigation when a new page belongs there.
 - Everything in `src/` is published, except dotfiles and OS or temporary files; keep docs, tooling, and source-only files outside `src/`. The site origin comes from `homepage` in `package.json`.
