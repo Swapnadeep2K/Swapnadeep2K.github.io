@@ -48,6 +48,8 @@ The site presents my work at the intersection of customer data, personalization,
 ├── stylelint.config.mjs              CSS lint rules
 ├── eslint.config.mjs                 JavaScript lint rules
 └── .github/
+    ├── copilot-instructions.md       Repository conventions, including commit and pull request style
+    ├── pull_request_template.md      Default pull request description
     ├── dependabot.yml                Weekly updates for npm tools and GitHub Actions
     └── workflows/
         └── site.yml                  Lints, builds, checks links, and deploys to GitHub Pages

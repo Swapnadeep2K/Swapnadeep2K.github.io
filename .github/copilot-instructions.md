@@ -28,3 +28,23 @@ Most content is authored directly in its HTML page. `projects.html` contains the
 - Use semantic HTML and accessible names/alternatives for meaningful controls and images. Project imagery below the initial viewport uses `loading="lazy"` and descriptive `alt` text.
 - Fix lint findings rather than disabling rules. Rules turned off for deliberate site patterns are documented in `.htmlvalidate.mjs` and `stylelint.config.mjs`; when a one-off exception is needed, use an inline disable directive with a reason.
 - `.github/workflows/site.yml` runs `npm run lint`, `npm run build`, and `npm run check:links` on pull requests and pushes to `master`, and deploys `_site/` to GitHub Pages only from `master` (Pages source: GitHub Actions). Actions are pinned to commit SHAs and Dependabot updates them and the npm tools weekly.
+
+## Commits and pull requests
+
+`master` is protected: every change goes through a pull request, and the **Lint, build, and check links** check must pass. Keep one topic per branch and pull request, and name branches `type/short-description` (for example `fix/case-study-links`).
+
+### Commit messages
+
+- Use Conventional Commits: `type: summary`, with `feat`, `fix`, `perf`, `refactor`, `docs`, `style`, `ci`, or `chore`.
+- Write the summary in the imperative mood, lowercase after the colon, with no trailing period, in 72 characters or fewer. Describe the outcome (`fix: show old .html addresses as clean URLs`), not the activity (`fix: update main.js`).
+- After a blank line, add a body wrapped at 72 characters that explains why the change was needed and what changed. Use a short bullet list when there are several distinct changes.
+- Keep each commit to one logical change. Before opening or updating a pull request, squash fix-ups and superseded attempts, so history doesn't contain an approach that was later replaced.
+- Write the message to a UTF-8 file with LF line endings and commit with `git commit -F <file>`. Passing it inline through a shell can mangle backticks, quotes, and non-ASCII characters such as `→`.
+
+### Pull requests
+
+- Title: sentence case, imperative, no type prefix, 70 characters or fewer, describing the final result (`Use clean URLs without .html`). Update the title if the scope changes.
+- Body: follow `.github/pull_request_template.md`, with **Summary** (one or two sentences on what and why), **Changes** (bullets), **Verification** (commands run and what was checked, with results), and **Notes** (deployment steps or follow-ups; delete if empty).
+- Use Markdown carefully: put paths, commands, and code in backticks, keep bullets parallel and short, and don't leave escape characters or placeholder text behind. Create or edit the body with `gh pr create --body-file` or `gh pr edit --body-file`, then read it back with `gh pr view` to check that it renders correctly.
+- For visual changes, describe the before and after, check light and dark themes and mobile, and attach screenshots when they help.
+- When new commits change what a pull request does, update its title and body to match.
