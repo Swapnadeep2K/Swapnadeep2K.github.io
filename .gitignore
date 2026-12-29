@@ -19,3 +19,7 @@ Desktop.ini
 /.playwright-mcp/
 *.log
 *.tmp
+
+# Dependencies and build output
+/node_modules/
+/_site/

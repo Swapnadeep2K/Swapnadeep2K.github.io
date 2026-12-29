@@ -52,10 +52,10 @@
   }
 
   function safeGet(key) {
-    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    try { return window.localStorage.getItem(key); } catch { return null; }
   }
   function safeSet(key, value) {
-    try { window.localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+    try { window.localStorage.setItem(key, value); } catch { /* ignore */ }
   }
 
   function applyTheme(theme) {
