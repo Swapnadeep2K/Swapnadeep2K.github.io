@@ -68,13 +68,14 @@ Everything outside `src/` is documentation or tooling and is never published.
 
 ## Local development
 
-The site itself has no runtime dependencies. For quick edits, serve the `src/` folder with any static file server:
+The site itself has no runtime dependencies, but it links pages by clean URL (`/about`, not `/about.html`). GitHub Pages serves `about.html` for `/about`, and so does the preview server:
 
 ```bash
-python -m http.server 8000 --directory src
+npm ci
+npm run preview
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). The pages in `src/` can also be opened directly in a browser because internal links and asset paths are relative.
+Then open [http://localhost:8000](http://localhost:8000). Generic static servers, such as `python -m http.server`, don't resolve clean URLs, so links between pages return 404 there; stylesheets, scripts and images still load.
 
 ### Linting and building
 
@@ -89,7 +90,7 @@ npm ci
 | `npm run lint` | Lints HTML (html-validate), CSS (Stylelint), and JavaScript (ESLint) |
 | `npm run lint:html`, `lint:css`, `lint:js` | Runs one linter |
 | `npm run build` | Copies `src/` into `_site/` and generates `sitemap.xml` |
-| `npm run check:links` | Checks that every local link, asset, and `#fragment` in `_site/` resolves |
+| `npm run check:links` | Checks that every local link, asset, and `#fragment` in `_site/` resolves, and that pages are linked without `.html` |
 | `npm run check` | Runs lint, build, and the link check, as CI does |
 | `npm run preview` | Builds and serves `_site/` at [http://localhost:8000](http://localhost:8000) |
 
@@ -163,6 +164,10 @@ To set it up, open **Settings → Pages** and set **Source** to **GitHub Actions
 `sitemap.xml` is generated during the build and is not committed. It lists every top-level page and every committed article in `src/writing/`, using each page's last Git commit date as `lastmod`. A page with `<meta name="robots" content="noindex">` is left out. `PAGE_ORDER` in `scripts/build.mjs` controls the order.
 
 Because internal links and assets use relative paths, the site can run from either a user site such as `username.github.io` or a project path such as `username.github.io/repository-name`.
+
+### Clean URLs
+
+Pages are linked as `about`, `projects#project-id`, `./` (home) or `../` (home, from `writing/`), never with `.html`. GitHub Pages serves `about.html` for `/about`. Canonical URLs, Open Graph URLs, structured data and the sitemap use the same clean form. Old `.html` addresses still work, and their canonical tag points search engines to the clean URL. Don't add a trailing slash (`/about/`): GitHub Pages returns 404 for it.
 
 ## Before publishing changes
 

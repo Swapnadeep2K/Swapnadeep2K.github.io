@@ -59,7 +59,8 @@ function buildSitemap() {
   }
 
   const entries = sitemapPages().map((page) => {
-    const path = page === 'index.html' ? '/' : `/${page}`;
+    // Clean URLs: GitHub Pages serves /about from about.html.
+    const path = page === 'index.html' ? '/' : `/${page.replace(/\.html$/, '')}`;
     return `  <url><loc>${SITE_URL}${path}</loc><lastmod>${lastModified(page)}</lastmod></url>`;
   });
 
