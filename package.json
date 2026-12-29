@@ -1,0 +1,28 @@
+{
+  "name": "swapnadeep2k-github-io",
+  "private": true,
+  "description": "Static personal portfolio. Development-only tooling for linting and building the GitHub Pages artifact; nothing here ships to visitors.",
+  "homepage": "https://swapnadeep2k.github.io/",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26"
+  },
+  "scripts": {
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+    "lint:html": "html-validate \"*.html\" \"writing/**/*.html\"",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint:js": "eslint .",
+    "build": "node scripts/build.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "npm run lint && npm run build && npm run check:links",
+    "preview": "npm run build && node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-validate": "11.30.0",
+    "stylelint": "18.3.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}

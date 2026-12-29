@@ -1,6 +1,6 @@
 # Swapnadeep Sarkar — Personal Portfolio
 
-A dependency-free personal portfolio built with plain HTML, CSS, and vanilla JavaScript.
+A personal portfolio built with plain HTML, CSS, and vanilla JavaScript, with no runtime dependencies or framework.
 
 The site presents my work at the intersection of customer data, personalization, and applied AI—turning complex enterprise use cases into scalable solutions. It covers customer-data platforms, journey orchestration, analytics, experimentation, recommendations, decisioning, and practical AI solutions built with MCP integrations and reusable skills.
 
@@ -11,8 +11,8 @@ The site presents my work at the intersection of customer data, personalization,
 - Semantic HTML5
 - Custom CSS with responsive layouts and design tokens
 - Vanilla JavaScript
-- GitHub Pages
-- No framework, package manager, or build step
+- GitHub Pages, deployed by GitHub Actions
+- No framework or bundler; development-only npm tools lint the source and build the published folder
 
 ## Site structure
 
@@ -37,13 +37,18 @@ The site presents my work at the intersection of customer data, personalization,
 │   ├── projects/<project-id>/    Case-study cover images (cover.png, cover.webp, cover-800.webp)
 │   └── writing/<article-slug>/   Article figures and media
 ├── robots.txt
-├── sitemap.xml
-├── .nojekyll
+├── scripts/
+│   ├── build.mjs                 Builds _site/ and generates sitemap.xml
+│   ├── check-links.mjs           Verifies local links, assets, and #fragments in _site/
+│   └── serve.mjs                 Serves _site/ locally for preview
+├── package.json                  Development-only lint and build tools (not published)
+├── .htmlvalidate.mjs            HTML lint rules
+├── stylelint.config.mjs          CSS lint rules
+├── eslint.config.mjs             JavaScript lint rules
 └── .github/
-    ├── scripts/
-    │   └── generate-sitemap.ps1  Regenerates sitemap.xml lastmod dates
+    ├── dependabot.yml            Weekly updates for npm tools and GitHub Actions
     └── workflows/
-        └── update-sitemap.yml    Runs the sitemap script on push to master
+        └── site.yml              Lints, builds, checks links, and deploys to GitHub Pages
 ```
 
 ## Key features
@@ -55,19 +60,38 @@ The site presents my work at the intersection of customer data, personalization,
 - Reduced-motion support
 - Canonical URLs, metadata, structured data, robots file, and sitemap
 - Case-study-oriented presentation for enterprise work that cannot be published as open source
-- Direct GitHub Pages deployment without compilation
+- Linted, link-checked GitHub Pages deployment with no bundling
 
 ## Local development
 
-No installation or build process is required. Run any static file server from the repository root:
+The site itself has no runtime dependencies. For quick edits, run any static file server from the repository root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000).
+Then open [http://localhost:8000](http://localhost:8000). The pages can also be opened directly in a browser because internal links and asset paths are relative.
 
-The pages can also be opened directly in a browser because internal links and asset paths are relative.
+### Linting and building
+
+The lint and build tools need [Node.js](https://nodejs.org/) (version in `.nvmrc`). Install the pinned versions once:
+
+```bash
+npm ci
+```
+
+| Command | What it does |
+|---|---|
+| `npm run lint` | Lints HTML (html-validate), CSS (Stylelint), and JavaScript (ESLint) |
+| `npm run lint:html`, `lint:css`, `lint:js` | Runs one linter |
+| `npm run build` | Copies the public files into `_site/` and generates `sitemap.xml` |
+| `npm run check:links` | Checks that every local link, asset, and `#fragment` in `_site/` resolves |
+| `npm run check` | Runs lint, build, and the link check, as CI does |
+| `npm run preview` | Builds and serves `_site/` at [http://localhost:8000](http://localhost:8000) |
+
+Only the top-level HTML pages, `robots.txt`, `assets/`, `css/`, `js/`, and `writing/` are published. Everything else, including this README and the tooling, stays out of `_site/`.
+
+Rules turned off for deliberate patterns, such as the inline spacing on page headers, are explained in `.htmlvalidate.mjs` and `stylelint.config.mjs`.
 
 ## Content areas
 
@@ -126,16 +150,13 @@ Accessibility considerations include:
 
 ## Deployment
 
-### Deploy from a branch
+The `.github/workflows/site.yml` workflow runs `npm run lint`, `npm run build`, and `npm run check:links` on every pull request and push to `master`. On `master`, it then deploys `_site/` to GitHub Pages. Pull requests are checked but never deployed.
 
-1. Push the repository to GitHub.
-2. Open **Settings → Pages**.
-3. Select **Deploy from a branch**.
-4. Choose `master` and `/ (root)`.
+To set it up, open **Settings → Pages** and set **Source** to **GitHub Actions**. To stop pull requests with failing checks from being merged, add a branch protection rule for `master` that requires the **Lint, build, and check links** check.
 
-### Sitemap automation
+### Sitemap
 
-The `.github/workflows/update-sitemap.yml` workflow runs `.github/scripts/generate-sitemap.ps1` on pushes to `master` to keep the `lastmod` dates in `sitemap.xml` current. Top-level pages are listed in the script; every committed article in `writing/` is added automatically, unless it has a `<meta name="robots" content="noindex">` tag. It does not deploy the site; use **Deploy from a branch** for that.
+`sitemap.xml` is generated during the build and is not committed. It lists every top-level page and every committed article in `writing/`, using each page's last Git commit date as `lastmod`. A page with `<meta name="robots" content="noindex">` is left out. `PAGE_ORDER` in `scripts/build.mjs` controls the order.
 
 Because internal links and assets use relative paths, the site can run from either a user site such as `username.github.io` or a project path such as `username.github.io/repository-name`.
 
@@ -145,7 +166,8 @@ Because internal links and assets use relative paths, the site can run from eith
 - Confirm project images and their alternative text.
 - Verify that the favicon and profile image resolve correctly.
 - Confirm canonical URLs in every page.
-- Update the page list in `.github/scripts/generate-sitemap.ps1` when adding or removing top-level pages; articles in `writing/` are picked up automatically.
+- Run `npm run check` and fix any lint or link errors.
+- Commit new pages before building; the sitemap uses their Git commit dates.
 - Test both themes and the mobile menu.
 - Check the résumé download and all external links.
 
