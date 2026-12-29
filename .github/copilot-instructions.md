@@ -10,7 +10,7 @@ Most content is authored directly in its HTML page. `projects.html` contains the
 
 ## Commands and checks
 
-- Install the pinned tools once with `npm ci` (Node.js version in `.nvmrc`).
+- Install the pinned tools once with `npm ci` (Node.js 22, 24, or 26 or later; CI always uses the latest LTS release).
 - `npm run lint` runs html-validate, Stylelint, and ESLint; run one with `npm run lint:html`, `npm run lint:css`, or `npm run lint:js`. Lint a single file with, for example, `npx html-validate about.html`.
 - `npm run build` writes `_site/` and its sitemap; `npm run check:links` then verifies every local link, asset, and `#fragment` in `_site/`. `npm run check` runs lint, build, and the link check, matching CI.
 - `npm run preview` builds and serves `_site/` at `http://localhost:8000`. For quick edits, `python -m http.server 8000` from the repository root also works, without a sitemap.

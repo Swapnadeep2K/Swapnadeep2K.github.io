@@ -74,7 +74,7 @@ Then open [http://localhost:8000](http://localhost:8000). The pages can also be 
 
 ### Linting and building
 
-The lint and build tools need [Node.js](https://nodejs.org/) (version in `.nvmrc`). Install the pinned versions once:
+The lint and build tools need [Node.js](https://nodejs.org/) 22, 24, or 26 or later; CI always uses the latest LTS release. Install the pinned tool versions once:
 
 ```bash
 npm ci
