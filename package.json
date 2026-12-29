@@ -9,8 +9,8 @@
   },
   "scripts": {
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
-    "lint:html": "html-validate \"*.html\" \"writing/**/*.html\"",
-    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint:html": "html-validate \"src/**/*.html\"",
+    "lint:css": "stylelint \"src/**/*.css\"",
     "lint:js": "eslint .",
     "build": "node scripts/build.mjs",
     "check:links": "node scripts/check-links.mjs",

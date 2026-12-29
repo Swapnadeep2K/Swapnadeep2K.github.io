@@ -7,7 +7,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['js/**/*.js'],
+    files: ['src/js/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'script',
