@@ -643,7 +643,7 @@ a.inline-link:hover { text-decoration-color: var(--color-accent); }
   padding: 0.2rem 0.55rem;
 }
 .work-links { margin-top: var(--space-4); display: flex; gap: var(--space-5); }
-.work-links a { font-size: var(--fs-small); }
+.work-links a { font-family: var(--font-mono); font-size: var(--fs-small); text-underline-offset: 4px; }
 
 /* ---------- About ---------- */
 .about-grid {
