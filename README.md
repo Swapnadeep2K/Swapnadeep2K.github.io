@@ -18,38 +18,42 @@ The site presents my work at the intersection of customer data, personalization,
 
 ```text
 .
-├── index.html                    Home, featured work, profile summary, and contact CTA
-├── projects.html                 Selected work presented as case studies
-├── about.html                    Professional background, expertise, and education
-├── experience.html               Experience, education, certifications, and awards
-├── writing.html                  Articles and technical notes
-├── now.html                      Current areas of focus
-├── contact.html                  Contact details and professional profiles
-├── css/
-│   └── styles.css                Design system, responsive styles, and themes
-├── js/
-│   └── main.js                   Theme toggle, mobile navigation, and footer year
-├── assets/
-│   ├── favicon.svg               Site icon
-│   ├── og-image.png              Social preview image
-│   ├── resume.pdf                Downloadable résumé
-│   ├── profile/                  Profile photo (PNG and WebP)
-│   ├── projects/<project-id>/    Case-study cover images (cover.png, cover.webp, cover-800.webp)
-│   └── writing/<article-slug>/   Article figures and media
-├── robots.txt
+├── src/                              The published site (copied to _site/ by the build)
+│   ├── index.html                    Home, featured work, profile summary, and contact CTA
+│   ├── projects.html                 Selected work presented as case studies
+│   ├── about.html                    Professional background, expertise, and education
+│   ├── experience.html               Experience, education, certifications, and awards
+│   ├── writing.html                  Articles and technical notes
+│   ├── now.html                      Current areas of focus
+│   ├── contact.html                  Contact details and professional profiles
+│   ├── writing/                      One HTML page per article
+│   ├── css/
+│   │   └── styles.css                Design system, responsive styles, and themes
+│   ├── js/
+│   │   └── main.js                   Theme toggle, mobile navigation, image preview, and footer year
+│   ├── assets/
+│   │   ├── favicon.svg               Site icon
+│   │   ├── og-image.png              Social preview image
+│   │   ├── resume.pdf                Downloadable résumé
+│   │   ├── profile/                  Profile photo (PNG and WebP)
+│   │   ├── projects/<project-id>/    Case-study cover images (cover.png, cover.webp, cover-800.webp)
+│   │   └── writing/<article-slug>/   Article figures and media
+│   └── robots.txt
 ├── scripts/
-│   ├── build.mjs                 Builds _site/ and generates sitemap.xml
-│   ├── check-links.mjs           Verifies local links, assets, and #fragments in _site/
-│   └── serve.mjs                 Serves _site/ locally for preview
-├── package.json                  Development-only lint and build tools (not published)
-├── .htmlvalidate.mjs            HTML lint rules
-├── stylelint.config.mjs          CSS lint rules
-├── eslint.config.mjs             JavaScript lint rules
+│   ├── build.mjs                     Copies src/ to _site/ and generates sitemap.xml
+│   ├── check-links.mjs               Verifies local links, assets, and #fragments in _site/
+│   └── serve.mjs                     Serves _site/ locally for preview
+├── package.json                      Development-only lint and build tools (not published)
+├── .htmlvalidate.mjs                 HTML lint rules
+├── stylelint.config.mjs              CSS lint rules
+├── eslint.config.mjs                 JavaScript lint rules
 └── .github/
-    ├── dependabot.yml            Weekly updates for npm tools and GitHub Actions
+    ├── dependabot.yml                Weekly updates for npm tools and GitHub Actions
     └── workflows/
-        └── site.yml              Lints, builds, checks links, and deploys to GitHub Pages
+        └── site.yml                  Lints, builds, checks links, and deploys to GitHub Pages
 ```
+
+Everything outside `src/` is documentation or tooling and is never published.
 
 ## Key features
 
@@ -64,13 +68,13 @@ The site presents my work at the intersection of customer data, personalization,
 
 ## Local development
 
-The site itself has no runtime dependencies. For quick edits, run any static file server from the repository root:
+The site itself has no runtime dependencies. For quick edits, serve the `src/` folder with any static file server:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --directory src
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). The pages can also be opened directly in a browser because internal links and asset paths are relative.
+Then open [http://localhost:8000](http://localhost:8000). The pages in `src/` can also be opened directly in a browser because internal links and asset paths are relative.
 
 ### Linting and building
 
@@ -84,12 +88,12 @@ npm ci
 |---|---|
 | `npm run lint` | Lints HTML (html-validate), CSS (Stylelint), and JavaScript (ESLint) |
 | `npm run lint:html`, `lint:css`, `lint:js` | Runs one linter |
-| `npm run build` | Copies the public files into `_site/` and generates `sitemap.xml` |
+| `npm run build` | Copies `src/` into `_site/` and generates `sitemap.xml` |
 | `npm run check:links` | Checks that every local link, asset, and `#fragment` in `_site/` resolves |
 | `npm run check` | Runs lint, build, and the link check, as CI does |
 | `npm run preview` | Builds and serves `_site/` at [http://localhost:8000](http://localhost:8000) |
 
-Only the top-level HTML pages, `robots.txt`, `assets/`, `css/`, `js/`, and `writing/` are published. Everything else, including this README and the tooling, stays out of `_site/`.
+Only `src/` is published. This README and the tooling stay out of `_site/`.
 
 Rules turned off for deliberate patterns, such as the inline spacing on page headers, are explained in `.htmlvalidate.mjs` and `stylelint.config.mjs`.
 
@@ -104,7 +108,7 @@ The portfolio is organized around four connected themes:
 
 ## Updating content
 
-Most site content is maintained directly in the corresponding HTML page:
+Most site content is maintained directly in the corresponding HTML page in `src/`:
 
 | Content | File |
 |---|---|
@@ -116,7 +120,7 @@ Most site content is maintained directly in the corresponding HTML page:
 | Current focus | `now.html` |
 | Contact information | `contact.html` |
 
-To update the downloadable résumé, replace `assets/resume.pdf` while keeping the filename unchanged.
+To update the downloadable résumé, replace `src/assets/resume.pdf` while keeping the filename unchanged.
 
 ### Adding a project image
 
@@ -132,7 +136,7 @@ Use an informative alternative-text description and lazy loading for images belo
 </div>
 ```
 
-Put each project's images in `assets/projects/<project-id>/`, where the folder name matches the project's `id` in `projects.html`. Use a consistent aspect ratio and compress images before committing them.
+Put each project's images in `src/assets/projects/<project-id>/`, where the folder name matches the project's `id` in `projects.html`. Use a consistent aspect ratio and compress images before committing them.
 
 ## Themes and accessibility
 
@@ -156,7 +160,7 @@ To set it up, open **Settings → Pages** and set **Source** to **GitHub Actions
 
 ### Sitemap
 
-`sitemap.xml` is generated during the build and is not committed. It lists every top-level page and every committed article in `writing/`, using each page's last Git commit date as `lastmod`. A page with `<meta name="robots" content="noindex">` is left out. `PAGE_ORDER` in `scripts/build.mjs` controls the order.
+`sitemap.xml` is generated during the build and is not committed. It lists every top-level page and every committed article in `src/writing/`, using each page's last Git commit date as `lastmod`. A page with `<meta name="robots" content="noindex">` is left out. `PAGE_ORDER` in `scripts/build.mjs` controls the order.
 
 Because internal links and assets use relative paths, the site can run from either a user site such as `username.github.io` or a project path such as `username.github.io/repository-name`.
 
