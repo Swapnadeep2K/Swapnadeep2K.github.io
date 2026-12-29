@@ -37,7 +37,9 @@ function toLocalUrl(reference, fromFile) {
   if (!reference || /^(mailto:|tel:|data:|javascript:)/i.test(reference)) {
     return null;
   }
-  const base = new URL(`${SITE_URL}/${relative(siteDir, fromFile).split(sep).join('/')}`);
+  // Resolve against the page's clean URL, as a visitor would see it (/about, not /about.html).
+  const pagePath = relative(siteDir, fromFile).split(sep).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  const base = new URL(`${SITE_URL}/${pagePath}`);
   const url = new URL(reference, base);
   return url.origin === SITE_URL ? url : null;
 }
@@ -48,8 +50,17 @@ function check(reference, fromFile) {
     return null;
   }
 
-  let target = join(siteDir, ...decodeURIComponent(url.pathname).split('/').filter(Boolean));
-  if (url.pathname.endsWith('/') || (existsSync(target) && statSync(target).isDirectory())) {
+  const pathname = decodeURIComponent(url.pathname);
+  // Pages are linked by clean URL (/about), which GitHub Pages serves from about.html.
+  if (pathname.endsWith('.html')) {
+    return `use the clean URL without .html: ${reference}`;
+  }
+
+  let target = join(siteDir, ...pathname.split('/').filter(Boolean));
+  // Same order as GitHub Pages: /writing serves writing.html before the writing/ folder.
+  if (!pathname.endsWith('/') && !extname(target) && existsSync(`${target}.html`)) {
+    target += '.html';
+  } else if (pathname.endsWith('/') || (existsSync(target) && statSync(target).isDirectory())) {
     target = join(target, 'index.html');
   }
   if (!existsSync(target)) {

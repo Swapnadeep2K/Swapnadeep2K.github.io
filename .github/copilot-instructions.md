@@ -13,12 +13,13 @@ Most content is authored directly in its HTML page. `projects.html` contains the
 - Install the pinned tools once with `npm ci` (Node.js 22, 24, or 26 or later; CI always uses the latest LTS release).
 - `npm run lint` runs html-validate, Stylelint, and ESLint; run one with `npm run lint:html`, `npm run lint:css`, or `npm run lint:js`. Lint a single file with, for example, `npx html-validate src/about.html`.
 - `npm run build` writes `_site/` and its sitemap; `npm run check:links` then verifies every local link, asset, and `#fragment` in `_site/`. `npm run check` runs lint, build, and the link check, matching CI.
-- `npm run preview` builds and serves `_site/` at `http://localhost:8000`. For quick edits, `python -m http.server 8000 --directory src` also works, without a sitemap.
+- `npm run preview` builds and serves `_site/` at `http://localhost:8000`, resolving clean URLs like GitHub Pages. Generic static servers such as `python -m http.server` don't resolve clean URLs, so links between pages 404 there.
 - There is no automated test suite. Check affected pages in a browser, including both themes and mobile navigation when shared styles or scripts change.
 
 ## Repository conventions
 
 - Keep internal page and asset URLs relative so the site works both at a user-site root and under a project path. Each page's canonical URL and page metadata should still match its deployed URL.
+- Link pages by clean URL, without `.html`: `about`, `projects#project-id`, `./` or `../` for home. Canonical, Open Graph, structured-data and sitemap URLs use the same form. Never add a trailing slash (`/about/`); GitHub Pages returns 404. `npm run check:links` fails on `.html` page links.
 - Project articles and links use descriptive, kebab-case IDs independent of display order.
 - The sitemap is generated at build time and is not committed. Every page in `src/` and committed article in `src/writing/` is listed with the date of its last commit that changed it (moves are ignored) unless it has a `robots` `noindex` meta tag; `PAGE_ORDER` in `scripts/build.mjs` sets the order. A page must be committed before it can be built. Update the shared navigation when a new page belongs there.
 - Everything in `src/` is published, except dotfiles and OS or temporary files; keep docs, tooling, and source-only files outside `src/`. The site origin comes from `homepage` in `package.json`.

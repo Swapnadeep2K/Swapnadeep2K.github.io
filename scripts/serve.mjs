@@ -34,7 +34,10 @@ createServer((request, response) => {
     response.writeHead(403).end('Forbidden');
     return;
   }
-  if (existsSync(file) && statSync(file).isDirectory()) {
+  // Clean URLs, in the same order as GitHub Pages: /writing serves writing.html before the writing/ folder.
+  if (!pathname.endsWith('/') && !extname(file) && existsSync(`${file}.html`)) {
+    file += '.html';
+  } else if (existsSync(file) && statSync(file).isDirectory()) {
     file = join(file, 'index.html');
   }
   if (!existsSync(file)) {
