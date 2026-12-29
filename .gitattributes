@@ -1,0 +1,16 @@
+# Store and check out text files with LF line endings on every OS, regardless of core.autocrlf.
+* text=auto eol=lf
+
+# Binary assets: never convert or diff as text.
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.webm binary
+*.woff binary
+*.woff2 binary
